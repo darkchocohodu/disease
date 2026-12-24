@@ -12,7 +12,7 @@
 .departure-speech .anger{color:#d34b37;font-size:16px;margin-right:3px}.departure .angry-mark{position:absolute;right:-9px;top:-5px;font-size:21px;transform:rotate(-9deg);filter:drop-shadow(1px 1px #fff4d2)}
 @keyframes departWalk{0%,63%{transform:translate(0,0);opacity:1}70%{transform:translate(calc(var(--exit-x)*.13),-5px);opacity:1}76%{transform:translate(calc(var(--exit-x)*.42),0);opacity:1}91%{transform:translate(calc(var(--exit-x)*.88),-5px);opacity:1}100%{transform:translate(var(--exit-x),-8px);opacity:0}}
 @keyframes angryShake{0%,100%{transform:translate(0,0)}25%{transform:translate(-3px,-2px)}75%{transform:translate(3px,0)}}@keyframes complaintPop{from{opacity:1;transform:translateY(3px) scale(.97)}to{opacity:1;transform:translateY(0) scale(1)}}
-@media(max-width:510px){.departure{width:54px;height:54px}.departure .avatar{width:54px;height:54px}.departure-speech{font-size:13px;width:min(168px,calc(100vw - 20px));max-width:168px;padding:6px 7px}.departure .angry-mark{font-size:17px}}
+@media(max-width:620px){.departure{width:54px;height:54px}.departure .avatar{width:54px;height:54px}.departure-speech{font-size:13px;width:min(168px,calc(100vw - 20px));max-width:168px;padding:6px 7px}.departure .angry-mark{font-size:17px}}
 @media(prefers-reduced-motion:reduce){.departure .avatar{animation:none}.departure{animation-duration:2.7s}}
 
 
@@ -64,6 +64,82 @@ main.app .statusline{padding:7px 6px}
 main.app .brand h1{color:#f1ffeb}
 main.app .brand small{color:#bde4ca}
 main.app .statusline .feedback-global{color:#ffe1a0}
+
+
+/* Compact handset layout: never stack the entire pharmacy below the exam room. */
+.mobile-tabs{display:none}
+@media(max-width:620px){
+ main.app{padding:6px 6px 10px;min-height:100dvh}
+ main.app .top{flex-wrap:nowrap;gap:4px;padding:2px 0 6px;align-items:center}
+ .brand{gap:5px;min-width:0;flex:1}.brand-mark{width:30px;height:30px;align-self:center}.brand h1{font-size:clamp(16px,4.5vw,20px);line-height:1.25;white-space:nowrap}.brand small{display:none}
+ .actions{gap:3px;margin-left:0;flex:none}.actions button{font-size:10px;padding:5px 5px;min-height:30px;border-width:2px}
+ .hud{gap:4px;margin-bottom:7px}.stat{padding:5px 4px}.stat small{font-size:9px}.stat b{font-size:18px}.stat .progress{display:none}
+ .hospital{display:flex;flex-direction:column;gap:5px;padding:5px;border-width:3px}
+ .waiting-room{order:0}.waiting-room .room-content{padding:4px;gap:4px}.waiting-room .room-title{padding:5px 7px;font-size:13px}
+ .queue{min-height:72px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;align-items:stretch}.queue .empty{min-height:72px;display:grid;place-items:center;line-height:1.4;padding:6px 4px}
+ .patient{min-height:70px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:3px;border-width:2px}.patient .avatar{width:40px}.patient-info strong{font-size:11px}.patient-info small{display:none}.patient .bar{height:6px}
+ .mobile-tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;order:1;background:#b3d5c3;padding:1px 0 3px;position:sticky;top:0;z-index:7}
+ .mobile-tabs button{min-height:38px;font-size:14px;padding:5px 7px;border-width:2px;display:flex;align-items:center;justify-content:center;gap:7px;background:#f2efdf;color:#38544a}
+ .mobile-tabs button .mobile-count{border:1px solid #648775;padding:2px 5px;background:#f5f7e8;font-family:monospace;font-size:12px}
+ .mobile-tabs button.active{background:#286f53;color:white;border-color:#204b3e;box-shadow:0 2px #143c31}.mobile-tabs button.active .mobile-count{background:#d2edce;color:#204b3e}
+ .mobile-tabs button.pending:not(.active){background:#ffdda0;border-color:#956d38;color:#5b4122}
+ .exam-room,.pharmacy-room{order:2;min-height:0}
+ #hospital[data-mobile-station="exam"] .pharmacy-room,#hospital[data-mobile-station="pharmacy"] .exam-room{display:none}
+ .exam-room .room-title,.pharmacy-room .room-title{padding:5px 8px;font-size:14px}
+ .exam-room .room-content,.pharmacy-room .room-content{padding:6px;gap:6px}
+ .exam-top{grid-template-columns:74px minmax(0,1fr);gap:7px}.exam-person,.speech{min-height:81px}.speech{padding:6px 8px}.speech .talk{font-size:15px;line-height:1.35}.speech .patient-id{font-size:10px;margin-bottom:3px}.speech .bar{margin-top:5px;height:6px}
+ .exam-tools{min-height:42px;gap:6px;padding:4px 6px}.toolbtn{padding:6px 5px;font-size:12px}.clue{font-size:12px}
+ .label-line{margin-bottom:3px}.systems,.diseases{gap:4px}.systems button{min-height:36px;font-size:12px;padding:5px 2px}.diseases button{min-height:34px;font-size:13px;padding:4px 3px}
+ .feedback{min-height:16px;font-size:11px}.diagnose button{min-height:40px;font-size:14px}
+ .rx-queue{min-height:45px;gap:5px}.ticket{min-height:44px;grid-template-columns:30px minmax(0,1fr);gap:5px;padding:4px}.ticket.placeholder{grid-template-columns:1fr}.ticket strong{font-size:12px}.ticket small{font-size:11px}
+ .prescription{min-height:93px;padding:6px}.order{margin:5px 0 3px}.order-cell{min-height:42px;padding:4px 2px}.order-cell strong{font-size:18px}.order-cell small{font-size:10px}.prescription .tiny{font-size:11px}
+ .shelves{padding:5px 6px 8px}.shelf-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}.item{min-height:45px;padding:4px 2px;font-size:11px;gap:2px}.item .item-icon{font-size:19px}.shelf-title{font-size:11px;margin-bottom:4px}
+ .pharmacy-note{min-height:15px;font-size:11px}.dispatch{min-height:39px;font-size:14px}
+ main.app .statusline{margin-top:7px;gap:5px;padding:4px 2px;font-size:10px}.statusline .feedback-global{font-size:12px;line-height:1.3}
+}
+@media(max-width:620px) and (max-height:690px){
+ .brand h1{font-size:16px}.hud{margin-bottom:5px}.stat{padding:3px}.stat b{font-size:16px}
+ .queue{min-height:60px}.queue .empty{min-height:60px}.patient{min-height:60px}.patient .avatar{width:32px}
+ .mobile-tabs button{min-height:34px}.exam-person,.speech{min-height:71px}.exam-top{grid-template-columns:63px minmax(0,1fr)}.exam-room .room-content,.pharmacy-room .room-content{gap:5px}
+ .diseases button{min-height:30px}.systems button{min-height:33px}.diagnose button,.dispatch{min-height:36px}
+}
+
+
+/* Compact the controls to fit the available height rather than a large
+   desktop minimum. On small phones, the active station tab is the room title. */
+@media(max-width:620px){
+ #bookBtn,#pauseBtn,#restartBtn{font-size:0!important;padding:5px 5px;min-width:31px}
+ #bookBtn:after{content:"도감";font-size:11px}#pauseBtn:after{content:"Ⅱ";font-size:14px}#restartBtn:after{content:"↻";font-size:15px}
+ .exam-room .room-title,.pharmacy-room .room-title{display:none}
+ .exam-room,.pharmacy-room{border-top-width:3px}
+}
+@media(max-width:620px) and (max-height:720px){
+ .waiting-room .room-title{display:none}.waiting-room .room-content{padding:3px}.queue{min-height:55px}.patient{min-height:55px;padding:2px}.patient .avatar{width:30px}
+ .hospital{gap:4px;padding:4px}.mobile-tabs{padding:0 0 2px;gap:4px}
+ .mobile-tabs button{min-height:32px;font-size:13px;padding:3px 5px}
+ .exam-top{grid-template-columns:59px minmax(0,1fr);gap:5px}.exam-person,.speech{min-height:65px}.speech .talk{font-size:14px}.speech .patient-id{font-size:10px}
+ .exam-room .room-content,.pharmacy-room .room-content{padding:5px;gap:4px}.exam-tools{min-height:37px}.clue{font-size:12px}
+ .diseases{grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}.diseases button{font-size:12px;min-height:30px;padding:3px 1px}
+ .systems button{font-size:11px;min-height:32px}.label-line{margin-bottom:2px}.diagnose button,.dispatch{min-height:36px}
+ .rx-queue{min-height:41px}.ticket{min-height:40px}.prescription{min-height:82px}.order-cell{min-height:38px}
+ .shelf-grid{gap:4px}.item{min-height:40px;padding:3px 2px}.item .item-icon{font-size:17px}
+ .pharmacy-note{min-height:12px}
+ main.app .statusline{margin-top:5px;padding:2px}.statusline>span{display:none}
+}
+@media(min-width:781px) and (max-height:850px){
+ main.app{padding:7px 10px 10px;min-height:100dvh}.top{padding:0 0 8px}.brand-mark{width:42px;height:42px}.brand h1{font-size:28px;line-height:1.2}.brand small{font-size:10px}
+ .hud{margin-bottom:8px;gap:6px}.stat{padding:6px 9px}.stat b{font-size:26px}.hospital{padding:5px;gap:6px}
+ .room{min-height:0}.room-title{padding:6px 8px;font-size:14px}.room-content{padding:7px}
+ .waiting-room .room-content{gap:6px}.door{height:36px}.queue{min-height:312px;gap:5px}.patient{min-height:68px}
+ .lobby-note{padding:5px}
+ .exam-room .room-content,.pharmacy-room .room-content{gap:6px}
+ .exam-top{grid-template-columns:80px minmax(0,1fr)}.exam-person,.speech{min-height:95px}.speech{padding:7px}.speech .talk{font-size:16px}
+ .exam-tools{min-height:44px;padding:4px 6px}.clue{font-size:13px}.systems button{min-height:35px}.diseases button{min-height:31px}
+ .label-line{margin-bottom:3px}.diagnose button,.dispatch{min-height:39px}.feedback{min-height:16px}
+ .rx-queue{min-height:45px}.ticket{min-height:44px}.prescription{min-height:90px;padding:6px}.order{margin:5px 0 3px}.order-cell{min-height:43px;padding:4px 2px}
+ .shelves{padding:5px 6px 8px}.shelf-grid{gap:5px}.item{min-height:44px;padding:4px 3px}.item .item-icon{font-size:19px}.pharmacy-note{min-height:15px}
+ .statusline{margin-top:7px}
+}
 
 </style>
 <!-- Original font: Galmuri11 Bold, Copyright (c) 2019-2025 Lee Minseo (quiple@quiple.dev), Reserved Font Name "Galmuri".
@@ -171,14 +247,14 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 </head>
 <body><main class="app" style="background-color:#224f4d!important;min-height:100vh"><header class="top" style="background-color:#224f4d!important"><div class="brand"><div class="brand-mark" aria-hidden="true"></div><div><h1>우당탕탕 병원 대소동!</h1><small>PIXEL CLINIC · OPEN!</small></div></div><div class="actions"><button id="bookBtn">질병 도감</button><button id="pauseBtn">Ⅱ 정지</button><button id="restartBtn">↻ 다시</button></div></header>
 <section class="hud"><div class="stat" id="clockStat"><small>남은 시간</small><b id="clock">2:00</b><div class="progress"><i id="clockBar" style="width:100%"></i></div></div><div class="stat"><small>SCORE</small><b id="score">0</b></div><div class="stat"><small>진료 완료</small><b id="served">0명</b></div><div class="stat"><small>COMBO</small><b id="combo">×0</b></div><div class="stat"><small>환자 대기</small><b id="waitingCount">0명</b></div></section>
-<section class="hospital">
+<section class="hospital" id="hospital" data-mobile-station="exam">
 <div class="room waiting-room"><div class="room-title">▣ 접수 대기실 <span class="tag" id="waitingTag">WAITING</span></div><div class="room-content"><div class="door">환자 입구</div><div class="queue" id="queue"><div class="empty">환자 입장 준비 중…</div></div><div class="lobby-note">환자를 터치해 진료실로!</div></div></div>
-<div class="room exam-room"><div class="room-title">✚ 진료실 <span class="tag" id="examTag">READY</span></div><div class="room-content"><div class="exam-top"><div class="exam-person" id="examPerson"><span style="font-size:36px;color:#8aafa0">✚</span></div><div class="speech"><div class="patient-id" id="examId">진료 준비 완료</div><div class="talk" id="talk">대기 환자를 불러 주세요.</div><span class="bar" id="examBar"><i style="width:100%"></i></span></div></div>
+<nav class="mobile-tabs" aria-label="진료실과 약국 전환"><button id="mobileExamBtn" class="active" aria-pressed="true" aria-controls="examRoom">✚ 진료실 <span class="mobile-count" id="mobileExamCount">0</span></button><button id="mobileRxBtn" aria-pressed="false" aria-controls="pharmacyRoom">💊 약국 <span class="mobile-count" id="mobileRxCount">0</span></button></nav><div class="room exam-room" id="examRoom"><div class="room-title">✚ 진료실 <span class="tag" id="examTag">READY</span></div><div class="room-content"><div class="exam-top"><div class="exam-person" id="examPerson"><span style="font-size:36px;color:#8aafa0">✚</span></div><div class="speech"><div class="patient-id" id="examId">진료 준비 완료</div><div class="talk" id="talk">대기 환자를 불러 주세요.</div><span class="bar" id="examBar"><i style="width:100%"></i></span></div></div>
 <div class="exam-tools"><button id="testBtn" class="toolbtn" disabled>🔍 검사하기</button><div class="clue" id="clue">검사 결과를 확인하세요.</div></div>
 <div><div class="label-line"><b>관련 기관</b><span>SELECT</span></div><div class="systems" id="systems"></div></div>
 <div><div class="label-line"><b>질병 진단</b><span>DIAGNOSIS</span></div><div class="diseases" id="diseases"></div></div>
 <div class="feedback" id="examFeedback">환자 증상과 검사 결과를 확인하세요.</div><div class="diagnose"><button id="diagnoseBtn" disabled>진료 완료 → 약국</button></div></div></div>
-<div class="room pharmacy-room"><div class="room-title">▤ 약국 <span class="tag" id="rxTag">0 / 2</span></div><div class="room-content"><div class="rx-queue" id="rxQueue"></div><div class="prescription"><div class="prescription-header"><b id="rxTitle">처방전</b><span id="rxName">대기 중</span></div><div class="order" id="order"><div class="order-cell"><strong>?</strong><small>처방 봉투</small></div><div class="order-cell"><strong>?</strong><small>건강 카드</small></div><div class="order-cell"><strong>?</strong><small>안내서</small></div></div><div class="tiny" id="rxText">진료를 마친 환자의 처방전을 선택!</div></div><div class="shelves"><div class="shelf-title"><b>물품 선반</b><span id="packStep">0 / 3</span></div><div class="shelf-grid" id="shelf"></div></div><div class="pharmacy-note" id="pharmacyNote">처방전 순서대로 터치해 포장하세요.</div><button class="dispatch" id="dispatchBtn" disabled>▣ 전달하기</button></div></div>
+<div class="room pharmacy-room" id="pharmacyRoom"><div class="room-title">▤ 약국 <span class="tag" id="rxTag">0 / 2</span></div><div class="room-content"><div class="rx-queue" id="rxQueue"></div><div class="prescription"><div class="prescription-header"><b id="rxTitle">처방전</b><span id="rxName">대기 중</span></div><div class="order" id="order"><div class="order-cell"><strong>?</strong><small>처방 봉투</small></div><div class="order-cell"><strong>?</strong><small>건강 카드</small></div><div class="order-cell"><strong>?</strong><small>안내서</small></div></div><div class="tiny" id="rxText">진료를 마친 환자의 처방전을 선택!</div></div><div class="shelves"><div class="shelf-title"><b>물품 선반</b><span id="packStep">0 / 3</span></div><div class="shelf-grid" id="shelf"></div></div><div class="pharmacy-note" id="pharmacyNote">처방전 순서대로 터치해 포장하세요.</div><button class="dispatch" id="dispatchBtn" disabled>▣ 전달하기</button></div></div>
 </section><footer class="statusline" style="background-color:#224f4d!important"><span>실제 진단·약 처방이 아닌 학습용 모의 게임</span><div class="feedback-global" id="globalFeedback">OPEN 준비 완료!</div><span id="bestLabel">BEST 0</span></footer></main><div class="toast" id="toast" role="status"></div>
 <div class="modal-back" id="modal"><div class="modal" id="modalInner"></div></div>
 <script>
@@ -214,6 +290,17 @@ function note(msg,kind=''){const el=$('globalFeedback');el.textContent=msg;el.st
 function toast(msg,bad=false){const el=$('toast');el.textContent=msg;el.className='toast'+(bad?' bad':'');void el.offsetWidth;el.classList.add('show')}
 function updateReview(p,correct){const d=p.disease;if(!state.review[d])state.review[d]={ok:0,bad:0};state.review[d][correct?'ok':'bad']++}
 function canPlay(){return state.running&&!state.paused}
+let mobileStation='exam';
+function renderMobileTabs(){
+ $('hospital').setAttribute?.('data-mobile-station',mobileStation);
+ const e=$('mobileExamBtn'),r=$('mobileRxBtn');
+ e.classList.toggle('active',mobileStation==='exam');r.classList.toggle('active',mobileStation==='pharmacy');
+ e.classList.toggle('pending',!!state?.exam);r.classList.toggle('pending',!!state?.rx?.length);
+ e.setAttribute?.('aria-pressed',mobileStation==='exam'?'true':'false');r.setAttribute?.('aria-pressed',mobileStation==='pharmacy'?'true':'false');
+ $('mobileExamCount').textContent=state?.exam?'1':'0';$('mobileRxCount').textContent=String(state?.rx?.length||0)
+}
+function setMobileStation(station){mobileStation=station;renderMobileTabs()}
+
 function flyPatient(p,from,to){
  if(!from||!to||typeof Element.prototype.animate!=='function')return;
  const a=from.getBoundingClientRect(),b=to.getBoundingClientRect(),el=document.createElement('span');
@@ -223,18 +310,18 @@ function flyPatient(p,from,to){
 }
 
 function newArrival(){if(state.wait.length>=MAX_WAIT){state.missed++;state.combo=0;award(-40);note('대기실 만석! 환자를 빨리 불러 주세요.','bad');return}state.wait.push(newPatient());renderQueue()}
-function start(){clearDepartures();state=freshState();deck=[];complaintDeck=[];lastComplaint=null;thanksDeck=[];lastThanks=null;state.running=true;mode='play';hideModal();newArrival();newArrival();lastTick=performance.now();note('병원 OPEN! 환자를 진료하세요.');renderAll()}
-function callPatient(id){if(!canPlay())return;if(state.exam){note('진료 중인 환자를 먼저 마무리하세요.');return}if(state.rx.length>=MAX_RX){note('약국이 가득 찼어요! 처방 봉투부터 전달하세요.','bad');return}const n=state.wait.findIndex(p=>p.id===id);if(n<0)return;const origin=document.querySelector('[data-call="'+id+'"] .avatar');flyPatient(state.wait[n],origin,$('examPerson'));state.exam=state.wait.splice(n,1)[0];state.exam.time=Math.max(state.exam.time,32);state.exam.limit=Math.max(state.exam.time,43);renderAll();note('환자 '+state.exam.name+' 진료 시작!')}
+function start(){clearDepartures();state=freshState();mobileStation='exam';deck=[];complaintDeck=[];lastComplaint=null;thanksDeck=[];lastThanks=null;state.running=true;mode='play';hideModal();newArrival();newArrival();lastTick=performance.now();note('병원 OPEN! 환자를 진료하세요.');renderAll()}
+function callPatient(id){if(!canPlay())return;if(state.exam){note('진료 중인 환자를 먼저 마무리하세요.');return}if(state.rx.length>=MAX_RX){note('약국이 가득 찼어요! 처방 봉투부터 전달하세요.','bad');return}const n=state.wait.findIndex(p=>p.id===id);if(n<0)return;setMobileStation('exam');const origin=document.querySelector('[data-call="'+id+'"] .avatar');flyPatient(state.wait[n],origin,$('examPerson'));state.exam=state.wait.splice(n,1)[0];state.exam.time=Math.max(state.exam.time,32);state.exam.limit=Math.max(state.exam.time,43);renderAll();note('환자 '+state.exam.name+' 진료 시작!')}
 function chooseSystem(id){if(!canPlay()||!state.exam)return;state.exam.sys=id;renderExam()}
 function chooseDisease(id){if(!canPlay()||!state.exam)return;state.exam.guess=id;renderExam()}
 function examine(){const p=state.exam;if(!canPlay()||!p||p.examined||p.examDelay>0)return;p.examDelay=.85;renderExam()}
 function diagnose(){const p=state.exam;if(!canPlay()||!p||!p.examined||!p.sys||!p.guess)return;if(state.rx.length>=MAX_RX){note('약국이 가득 찼어요!','bad');return}
  const d=byDisease(p.disease);if(p.sys!==d.sys||p.guess!==p.disease){p.wrong=true;state.combo=0;state.mistakes++;award(-35);p.time=Math.max(1,p.time-3);updateReview(p,false);$('examFeedback').textContent=p.sys!==d.sys?'기관을 다시 확인해 보세요!':'검사 결과를 다시 읽어 보세요!';$('examFeedback').className='feedback bad';toast('다시 확인!',true);note('정확한 진료가 중요해요.','bad');return}
- const origin=$('examPerson').querySelector('.avatar');flyPatient(p,origin,$('rxQueue'));updateReview(p,true);state.diagnosed++;p.time=36;p.limit=36;p.packed=0;state.rx.push(p);if(state.activeRx===null)state.activeRx=p.id;state.exam=null;award(40);renderAll();toast('진료 성공! +40');note(d.name+' · '+bySystem(d.sys).name+' 확인! 약국으로 이동.','good')
+ const origin=$('examPerson').querySelector('.avatar');const originRect=origin?.getBoundingClientRect?.();setMobileStation('pharmacy');flyPatient(p,originRect?{getBoundingClientRect:()=>originRect}:null,$('rxQueue'));updateReview(p,true);state.diagnosed++;p.time=36;p.limit=36;p.packed=0;state.rx.push(p);if(state.activeRx===null)state.activeRx=p.id;state.exam=null;award(40);renderAll();toast('진료 성공! +40');note(d.name+' · '+bySystem(d.sys).name+' 확인! 약국으로 이동.','good')
 }
 function selectRx(id){if(!canPlay())return;if(!state.rx.find(p=>p.id===id))return;state.activeRx=id;renderPharmacy()}
 function pack(id){const p=getRx();if(!canPlay()||!p||p.packed>=p.order.length)return;if(p.order[p.packed]!==id){state.mistakes++;state.combo=0;p.wrong=true;award(-15);p.time=Math.max(1,p.time-2);renderHud();$('pharmacyNote').textContent='처방전에 적힌 순서를 확인하세요!';$('pharmacyNote').className='pharmacy-note bad';return}p.packed++;renderPharmacy();if(p.packed===p.order.length)note('포장 완료! 환자에게 전달하세요.','good')}
-function dispatch(){const p=getRx();if(!canPlay()||!p||p.packed!==p.order.length)return;const system=bySystem(byDisease(p.disease).sys);showDeparture(p,'rx',true);state.served++;if(!p.wrong){state.combo++;state.maxCombo=Math.max(state.combo,state.maxCombo)}else{state.combo=0}const bonus=100+Math.min(state.combo,8)*10+Math.round(p.time);award(bonus);state.rx=state.rx.filter(x=>x.id!==p.id);state.activeRx=state.rx[0]?.id??null;renderAll();toast((state.combo>=3?'COMBO ×'+state.combo+'! ':'진료 완료! ')+'+'+bonus);note(p.name+'님 전달 완료! '+system.name,'good')}
+function dispatch(){const p=getRx();if(!canPlay()||!p||p.packed!==p.order.length)return;const system=bySystem(byDisease(p.disease).sys);showDeparture(p,'rx',true);state.served++;if(!p.wrong){state.combo++;state.maxCombo=Math.max(state.combo,state.maxCombo)}else{state.combo=0}const bonus=100+Math.min(state.combo,8)*10+Math.round(p.time);award(bonus);state.rx=state.rx.filter(x=>x.id!==p.id);state.activeRx=state.rx[0]?.id??null;if(!state.rx.length)setMobileStation('exam');renderAll();toast((state.combo>=3?'COMBO ×'+state.combo+'! ':'진료 완료! ')+'+'+bonus);note(p.name+'님 전달 완료! '+system.name,'good')}
 const COMPLAINTS=[
  '아니, 제 차례는 언제예요?!','이러다 내일 되겠네!','다른 병원 갈래요!','기다리다가 더 아프겠어요!','여기 의사 선생님 계신 거 맞죠?','제 번호표 잊으셨죠?!','흥! 다시는 안 올 거예요!','저 먼저 퇴근할게요!','거북이도 이것보단 빠르겠다!','병원 리뷰 별 하나 드립니다!'
 ];
@@ -250,9 +337,9 @@ function showDeparture(p,where,success=false){
  const origin=where==='wait'?document.querySelector('[data-call="'+p.id+'"] .avatar'):where==='exam'?document.querySelector('#examPerson .avatar'):document.querySelector('[data-rx="'+p.id+'"] .avatar');
  const message=success?nextThanks():nextComplaint();
  if(!origin||!document.createElement)return message;
- const a=origin.getBoundingClientRect(),w=innerWidth<=510?54:76;
+ let a=origin.getBoundingClientRect();if(!a.width&&!a.height){const tab=where==='exam'?$('mobileExamBtn'):$('mobileRxBtn');const fallback=tab?.getBoundingClientRect?.();if(fallback?.width)a=fallback;else return message}const w=innerWidth<=620?54:76;
  const x=Math.max(3,Math.min(innerWidth-w-3,a.left+(a.width-w)/2)),y=Math.max(84,Math.min(innerHeight-w-8,a.top+(a.height-w)/2));
- const bubbleW=Math.min(innerWidth<=510?168:218,innerWidth-20);
+ const bubbleW=Math.min(innerWidth<=620?168:218,innerWidth-20);
  const rightRoom=innerWidth-(x+w+10),leftRoom=x-10;
  const leftSide=rightRoom<bubbleW&&leftRoom>rightRoom;
  const bubbleX=Math.max(9,Math.min(innerWidth-bubbleW-9,leftSide?x-bubbleW-10:x+w+10));
@@ -295,17 +382,18 @@ function renderPharmacy(){const p=getRx();$('rxTag').textContent=state.rx.length
  $('pharmacyNote').className='pharmacy-note';$('pharmacyNote').textContent=p?(p.packed===3?'포장 완료! 전달 버튼을 눌러요.':'처방전 순서대로 터치하세요.'):'진료가 끝나면 이곳으로 환자가 옵니다.';
  $('dispatchBtn').disabled=!p||p.packed!==3||!canPlay();$('dispatchBtn').classList.toggle('ready',!!p&&p.packed===3&&canPlay());
 }
-function renderAll(){renderHud();renderQueue();renderExam();renderPharmacy()}
+function renderAll(){renderHud();renderQueue();renderExam();renderPharmacy();renderMobileTabs()}
 let best=0;try{best=Number(localStorage.getItem('pixel-clinic-best')||0)||0}catch{}
 function starsFor(){const n=state.served,m=state.missed,wrong=state.mistakes;if(n>=15&&m<=1&&wrong<=2)return 5;if(n>=12&&m<=3)return 4;if(n>=9)return 3;if(n>=5)return 2;return 1}
 function showModal(html,nextMode){mode=nextMode;$('modalInner').innerHTML=html;$('modal').classList.remove('hidden')}
 function hideModal(){$('modal').classList.add('hidden')}
 const disclaimer='<p class="note">교과서 속 질병 학습용 가상 진료입니다. 실제 증상만으로 질병을 확정할 수 없으며, 처방 봉투와 건강 카드는 실제 약이나 치료를 뜻하지 않아요.</p>';
-function intro(){clearDepartures();if(state?.running){state.running=false}state=freshState();renderAll();showModal('<div class="intro-head">'+Array.from({length:6},(_,i)=>avatar(i)).join('')+'</div><h2 class="pixel-title"><span class="cross" aria-hidden="true"></span> 우당탕탕 병원 대소동!</h2><p>환자가 몰려온다! 2분 동안 우리 몸 클리닉을 운영해 보세요.</p><div class="how"><div><strong>1. 👥</strong><b>환자 접수</b><small>대기실에서 환자를 선택해요.</small></div><div><strong>2. 🔍</strong><b>진료하기</b><small>증상·검사 결과를 보고 질병과 관련 기관을 골라요.</small></div><div><strong>3. 💊</strong><b>약국 배송</b><small>처방전대로 포장하고 전달! 연속 성공은 콤보!</small></div></div><div class="modal-buttons"><button data-action="book">질병 도감</button><button class="primary" data-action="start">▶ 병원 OPEN</button></div>'+disclaimer,'intro')}
+function intro(){clearDepartures();if(state?.running){state.running=false}state=freshState();mobileStation='exam';renderAll();showModal('<div class="intro-head">'+Array.from({length:6},(_,i)=>avatar(i)).join('')+'</div><h2 class="pixel-title"><span class="cross" aria-hidden="true"></span> 우당탕탕 병원 대소동!</h2><p>환자가 몰려온다! 2분 동안 우리 몸 클리닉을 운영해 보세요.</p><div class="how"><div><strong>1. 👥</strong><b>환자 접수</b><small>대기실에서 환자를 선택해요.</small></div><div><strong>2. 🔍</strong><b>진료하기</b><small>증상·검사 결과를 보고 질병과 관련 기관을 골라요.</small></div><div><strong>3. 💊</strong><b>약국 배송</b><small>처방전대로 포장하고 전달! 연속 성공은 콤보!</small></div></div><div class="modal-buttons"><button data-action="book">질병 도감</button><button class="primary" data-action="start">▶ 병원 OPEN</button></div>'+disclaimer,'intro')}
 function book(){modalPrev=mode;if(state.running)state.paused=true;const rows=SYSTEMS.map(s=>'<section class="book-section"><h3>'+s.icon+' '+s.name+'</h3>'+DISEASES.filter(d=>d.sys===s.id).map(d=>'<div class="book-entry"><strong>'+d.name+'</strong>'+d.fact+'<small>건강 습관 · '+d.habit+'</small></div>').join('')+'</section>').join('');showModal('<h2>▤ 질병 도감</h2><p>질병 이름과 관련 기관을 미리 확인할 수 있어요.</p><div class="book-grid">'+rows+'</div><p class="note">참고: 6학년 과학 지도서 486~488쪽 · 질병관리청 국가건강정보포털</p><div class="modal-buttons"><button class="primary" data-action="bookback">돌아가기</button></div>'+disclaimer,'book')}
 function pause(){if(!state.running||mode!=='play')return;state.paused=true;showModal('<div class="pause-content"><h2>Ⅱ PAUSE</h2><p>잠시 병원 운영을 멈췄어요.</p><div class="modal-buttons"><button data-action="book">질병 도감</button><button class="primary" data-action="resume">▶ 계속하기</button></div></div>','pause')}
 function resume(){state.paused=false;mode='play';lastTick=performance.now();hideModal();renderAll()}
 function finish(){state.running=false;state.paused=false;const stars=starsFor();if(state.score>best){best=state.score;try{localStorage.setItem('pixel-clinic-best',String(best))}catch{}}renderAll();const rows=Object.entries(state.review).map(([id,v])=>{const d=byDisease(id);return '<div class="review-row"><b>'+d.name+' → '+bySystem(d.sys).name+'</b><span>성공 '+v.ok+' · 수정 '+v.bad+'</span></div>'}).join('');showModal('<h2>진료 종료!</h2><div class="result-stars">'+'★'.repeat(stars)+'☆'.repeat(5-stars)+'</div><div class="result-grid"><div><small>최종 점수</small><b>'+state.score.toLocaleString('ko-KR')+'</b></div><div><small>진료 완료</small><b>'+state.served+'명</b></div><div><small>최대 콤보</small><b>×'+state.maxCombo+'</b></div><div><small>최고 점수</small><b>'+best.toLocaleString('ko-KR')+'</b></div></div><p>실수 '+state.mistakes+'회 · 기다리다 돌아간 환자 '+state.missed+'명</p><div class="review-list">'+(rows||'<div class="empty">진료 기록 없음</div>')+'</div><p class="tiny">★★★★★ 15명 이상, 대기 이탈 1명 이하, 실수 2회 이하<br>★★★★ 12명 이상, 대기 이탈 3명 이하 · ★★★ 9명 · ★★ 5명</p><div class="modal-buttons"><button data-action="book">질병 도감</button><button class="primary" data-action="start">↻ 다시 도전</button></div>','result')}
+$('mobileExamBtn').onclick=()=>{if(canPlay())setMobileStation('exam')};$('mobileRxBtn').onclick=()=>{if(canPlay())setMobileStation('pharmacy')};
 $('queue').addEventListener('click',e=>{const a=e.target.closest('[data-call]');if(a)callPatient(Number(a.dataset.call))});$('systems').addEventListener('click',e=>{const b=e.target.closest('[data-sys]');if(b)chooseSystem(b.dataset.sys)});$('diseases').addEventListener('click',e=>{const b=e.target.closest('[data-disease]');if(b)chooseDisease(b.dataset.disease)});$('testBtn').onclick=examine;$('diagnoseBtn').onclick=diagnose;$('rxQueue').addEventListener('click',e=>{const b=e.target.closest('[data-rx]');if(b)selectRx(Number(b.dataset.rx))});$('shelf').addEventListener('click',e=>{const b=e.target.closest('[data-item]');if(b)pack(b.dataset.item)});$('dispatchBtn').onclick=dispatch;$('bookBtn').onclick=()=>book();$('pauseBtn').onclick=pause;$('restartBtn').onclick=()=>{if(!state.running){intro();return}state.paused=true;showModal('<h2>다시 시작할까요?</h2><p>이번 라운드 기록은 초기화됩니다.</p><div class="modal-buttons"><button data-action="resume">계속하기</button><button class="primary" data-action="start">새 게임 시작</button></div>','pause')};
 $('modal').addEventListener('click',e=>{const b=e.target.closest('[data-action]');if(!b)return;switch(b.dataset.action){case'start':start();break;case'book':book();break;case'bookback':if(modalPrev==='play')resume();else if(modalPrev==='pause'){mode='play';state.paused=false;pause()}else if(modalPrev==='result')finish();else intro();break;case'resume':resume();break}});
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&mode==='play'&&state.running)pause()});
